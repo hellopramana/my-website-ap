@@ -3,11 +3,12 @@ import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
 import { ClientRouter, fade, slide } from "astro:transitions";
 import { Image } from "astro:assets";
+import { Font } from "astro:assets";
 
 const { pageTitle, description } = Astro.props;
 // Supports weights 100-900
-import "@fontsource-variable/petrona";
-import "@fontsource/carlito";
+// import "@fontsource-variable/petrona";
+// import "@fontsource/carlito";
 ---
 
 <html lang="en">
@@ -31,6 +32,8 @@ import "@fontsource/carlito";
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+    <Font cssVariable="--font-carlito" />
+    <Font cssVariable="--font-petrona" />
     <title>{pageTitle}</title>
     <meta name="title" content={pageTitle} />
     <meta name="description" content={description} />
@@ -135,7 +138,7 @@ import "@fontsource/carlito";
       line-height: 1.5;
       /* 5. Improve text rendering */
       -webkit-font-smoothing: antialiased;
-      font-family: "Carlito", sans-serif;
+      font-family: var(--font-petrona), sans-serif;
       background-color: var(--main-bg);
       color: var(--text-dark);
     }
@@ -172,6 +175,7 @@ import "@fontsource/carlito";
     /* 9. Improve line wrapping */
     p {
       text-wrap: pretty;
+      font-family: var(--font-carlito);
     }
     h1,
     h2,
@@ -181,7 +185,7 @@ import "@fontsource/carlito";
     h6 {
       text-wrap: balance;
       line-height: 1;
-      font-family: "Petrona Variable", serif;
+      font-family: var(--font-petrona), serif;
       font-weight: 500;
     }
 
